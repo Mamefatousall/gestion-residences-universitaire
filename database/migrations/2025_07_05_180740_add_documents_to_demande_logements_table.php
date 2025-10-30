@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class AddDocumentsToDemandeLogementsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+public function up()
+{
+    Schema::table('demande_logements', function (Blueprint $table) {
+        $table->string('certificat_inscription')->nullable();
+        $table->string('attestation_medicale')->nullable();
+        $table->string('piece_identite')->nullable();
+    });
+}
+
+public function down()
+{
+    Schema::table('demande_logements', function (Blueprint $table) {
+        $table->dropColumn(['certificat_inscription', 'attestation_medicale', 'piece_identite']);
+    });
+}
+
+}
